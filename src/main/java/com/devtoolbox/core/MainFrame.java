@@ -4,8 +4,14 @@ import com.devtoolbox.tools.Base64Tool;
 import com.devtoolbox.tools.ColorTool;
 import com.devtoolbox.tools.CronTool;
 import com.devtoolbox.tools.CsvToSqlTool;
+import com.devtoolbox.tools.DiffTool;
 import com.devtoolbox.tools.HashTool;
 import com.devtoolbox.tools.JsonTool;
+import com.devtoolbox.tools.JwtTool;
+import com.devtoolbox.tools.MybatisSqlTool;
+import com.devtoolbox.tools.NamingTool;
+import com.devtoolbox.tools.RegexTool;
+import com.devtoolbox.tools.SqlFormatTool;
 import com.devtoolbox.tools.TimestampTool;
 import com.devtoolbox.tools.UrlTool;
 import com.devtoolbox.tools.UuidTool;
@@ -57,6 +63,13 @@ public class MainFrame extends JFrame implements TreeSelectionListener {
         ToolRegistry.register(new ColorTool());
         ToolRegistry.register(new CronTool());
         ToolRegistry.register(new CsvToSqlTool());
+        // 新增工具
+        ToolRegistry.register(new SqlFormatTool());
+        ToolRegistry.register(new JwtTool());
+        ToolRegistry.register(new RegexTool());
+        ToolRegistry.register(new MybatisSqlTool());
+        ToolRegistry.register(new DiffTool());
+        ToolRegistry.register(new NamingTool());
     }
 
     public void initUI() {

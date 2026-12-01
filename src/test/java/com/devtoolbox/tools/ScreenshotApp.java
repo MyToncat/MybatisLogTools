@@ -38,7 +38,8 @@ public class ScreenshotApp {
 
         String[] shots = {
             "__main__", "JSON 解析", "Base64 工具", "MD5/SHA 哈希", "URL 编解码",
-            "UUID 生成", "时间戳转换", "颜色转换 / 拾取", "Crontab 解析", "CSV 转 SQL"
+            "UUID 生成", "时间戳转换", "颜色转换 / 拾取", "Crontab 解析", "CSV 转 SQL",
+            "SQL 格式化", "JWT 解析", "正则测试", "MyBatis 日志转 SQL", "文本对比", "命名风格转换"
         };
 
         final MainFrame frame = new MainFrame();

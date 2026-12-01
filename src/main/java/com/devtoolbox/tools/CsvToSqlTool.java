@@ -106,11 +106,11 @@ public class CsvToSqlTool extends ToolPanel {
 
     private void convert(ToolShell shell) {
         if (input.getText().trim().isEmpty()) {
-            shell.setStatus("请输入 CSV 数据", ToolShell.StatusType.INFO);
+            status(shell, "请输入 CSV 数据", ToolShell.StatusType.INFO);
             return;
         }
         if (tableField.getText().trim().isEmpty()) {
-            shell.setStatus("请填写表名", ToolShell.StatusType.INFO);
+            status(shell, "请填写表名", ToolShell.StatusType.INFO);
             return;
         }
         try {
@@ -118,10 +118,18 @@ public class CsvToSqlTool extends ToolPanel {
             String sql = Algorithms.csvToSql(input.getText(), tableField.getText().trim(), delim,
                     headerCb.isSelected(), quoteAllCb.isSelected(), !mergeCb.isSelected());
             output.setText(sql);
-            shell.setStatus("转换成功", ToolShell.StatusType.SUCCESS);
+            output.setCaretPosition(0);
+            status(shell, "转换成功", ToolShell.StatusType.SUCCESS);
         } catch (Exception ex) {
             output.setText("");
-            shell.setStatus("转换失败：" + ex.getMessage(), ToolShell.StatusType.ERROR);
+            status(shell, "转换失败：" + ex.getMessage(), ToolShell.StatusType.ERROR);
+        }
+    }
+
+    /** shell 为 null 时（seedDemo 演示路径）只做转换，不写状态栏，避免 NPE 清空结果。 */
+    private void status(ToolShell shell, String msg, ToolShell.StatusType type) {
+        if (shell != null) {
+            shell.setStatus(msg, type);
         }
     }
 }
